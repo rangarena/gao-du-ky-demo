@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi" data-build="pages">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./assets/heart-BtnFERk3.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cùng Gạo băng qua bờ ruộng và ao sen để tới quán phở." />
+    <meta name="theme-color" content="#192c29" />
+    <title>Gạo Du Ký · Đường đến quán phở</title>
+    <script type="module" crossorigin src="./assets/index-BKUnIA-m.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-JGwb7CL0.css">
+  </head>
+  <body data-screen="home">
+    <main class="arcade">
+      <section id="home" class="cover" aria-label="Menu chính">
+        <div class="cover-border" aria-hidden="true"></div>
+        <div class="cover-content">
+          <h1><img src="./assets/title-D4x7M4l9.webp" alt="Gạo Du Ký" /></h1>
+          <p class="subtitle">Đường đến quán phở</p>
+          <nav aria-label="Bắt đầu">
+            <button class="plaque" id="play" type="button">Chơi ngay</button>
+            <button class="menu-link" id="tutorial" type="button">Hướng dẫn</button>
+            <button class="menu-link" id="options" type="button">Cài đặt</button>
+            <button class="menu-link" id="home-saves" type="button">Ô lưu của tôi</button>
+            <button class="menu-link" id="home-ranks" type="button">Bảng xếp hạng</button>
+          </nav>
+        </div>
+      </section>
+      <section id="storybook" hidden aria-label="Truyện mở đầu">
+        <div class="story-print" aria-hidden="true"><div class="story-gao"></div><div class="story-nep"></div></div>
+        <div class="story-caption"><div aria-live="polite"><strong id="story-speaker"></strong><p id="story-line"></p></div>
+          <div class="story-nav"><button id="story-next" class="quiet"><kbd>F</kbd> <span>Tiếp lời</span></button></div>
+        </div>
+      </section>
+      <section id="cabinet" hidden aria-label="Màn chơi Gạo Du Ký">
+        <header class="masthead">
+          <span class="brand">Gạo Du Ký</span>
+          <div class="actions">
+            <button class="quiet" id="test-stage" type="button" disabled>Thử boss</button>
+            <button class="quiet" id="restart" type="button" disabled>Chơi lại</button>
+            <button class="quiet" id="pause" type="button" title="Tạm dừng (Esc)" disabled>Tạm dừng</button>
+          </div>
+        </header>
+        <div class="viewport">
+          <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Gạo Du Ký" aria-describedby="controls">
+            Trình duyệt của bạn cần hỗ trợ Canvas để chơi Gạo Du Ký.
+          </canvas>
+          <div class="hud" id="hud" hidden>
+            <div class="player-meter">
+              <span aria-hidden="true" class="portrait" id="hero-portrait"></span>
+              <div class="life-details"><div class="hero-heading"><strong>Gạo</strong><div id="hearts" role="img"></div></div>
+                <div class="rail"><progress id="player-hp" max="3" value="3" aria-label="Máu của Gạo"></progress></div>
+                <div id="run-score" hidden><span id="coin-count" aria-label="Xu đã nhặt" title="Xu đã nhặt"></span><time id="run-clock" aria-label="Thời gian chơi" title="Thời gian chơi"></time></div>
+              </div>
+              <small id="partner-hp" hidden></small>
+            </div>
+            <div class="location">
+              <span id="location-name">Bờ ruộng</span>
+              <small id="objective"></small>
+              <progress id="route" max="100" value="0" aria-label="Quãng đường đến quán phở"></progress>
+            </div>
+            <div class="boss-meter" id="boss-meter" hidden>
+              <div class="boss-details">
+                <div class="boss-heading"><strong>Phở Bò</strong><span id="boss-phase"></span></div>
+                <div class="rail"><progress id="boss-hp" aria-label="Máu của Phở Bò"></progress></div>
+              </div>
+              <span aria-hidden="true" class="portrait" id="boss-portrait"></span>
+              <p id="boss-cue" aria-live="off"></p>
+            </div>
+          </div>
+          <button id="passage" class="quiet" data-control="interact" hidden><kbd>F</kbd> <span>Qua lối</span></button>
+          <div class="scene-overlay" id="scene-overlay">
+            <div class="paper-card scene-card" aria-live="polite">
+              <h2 id="scene-title">Đang mở màn…</h2>
+              <p id="scene-description" hidden></p>
+              <p id="scene-score" hidden></p>
+              <button class="plaque" id="scene-action" type="button" hidden></button>
+              <button class="menu-link" id="scene-home" type="button" hidden>Menu chính</button>
+              <button class="menu-link" id="scene-save" type="button" hidden>Lưu hành trình</button>
+            </div>
+          </div>
+        </div>
+        <ul class="controls" id="controls" aria-label="Điều khiển bằng bàn phím">
+          <li><kbd>A</kbd><kbd>D</kbd> Di chuyển</li><li><kbd>Space</kbd> Nhảy</li>
+          <li data-pot-control hidden><kbd>S</kbd> Xuống bậc</li>
+          <li>Bắn tự động</li><li><button class="quiet" data-control="parry" aria-keyshortcuts="J" disabled><kbd>J</kbd> Gạt đòn</button></li>
+          <li><kbd>Shift</kbd> Lướt</li>
+        </ul>
+        <div class="touch-controls" aria-label="Điều khiển cảm ứng">
+          <div><button data-control="left" aria-label="Đi trái">◀</button><button data-control="right" aria-label="Đi phải">▶</button></div>
+          <div><button data-control="jump">Nhảy</button><button data-control="parry" disabled>Gạt</button><button data-control="drop" data-pot-control hidden>Xuống</button><button data-control="dash">Lướt</button></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="menu-dialog" aria-labelledby="dialog-title" class="paper-card">
+      <h2 id="dialog-title">Tạm dừng</h2>
+      <div id="pause-menu">
+        <p id="pause-location"></p>
+        <button id="resume" class="plaque">Tiếp tục</button>
+        <button id="pause-options" class="menu-link">Cài đặt</button>
+        <button id="pause-restart" class="menu-link">Chơi lại màn</button>
+        <button id="pause-save" class="menu-link">Lưu hành trình</button>
+        <button id="pause-home" class="menu-link">Menu chính</button>
+      </div>
+      <form id="settings" hidden>
+        <label for="music">Nhạc nền <output for="music" id="music-value"></output></label>
+        <input id="music" type="range" min="0" max="100" step="5" />
+        <label for="effects">Hiệu ứng âm thanh <output for="effects" id="effects-value"></output></label>
+        <input id="effects" type="range" min="0" max="100" step="5" />
+        <label class="check"><input id="motion" type="checkbox" /> Giảm chuyển động</label>
+        <label class="check"><input id="hints" type="checkbox" /> Hiện gợi ý điều khiển và né đòn</label>
+        <button id="settings-back" class="plaque" type="button">Quay lại</button>
+      </form>
+    </dialog>
+    <dialog id="journey-menu" class="paper-card" aria-labelledby="journey-title">
+      <h2 id="journey-title"></h2>
+      <p id="journey-message" role="status"></p>
+      <section data-panel="ranks" id="ranks" hidden>
+        <div class="rank-switch" role="group" aria-label="Chọn bảng xếp hạng">
+          <button type="button" id="rank-speed" class="quiet" aria-pressed="true">Nhanh nhất</button>
+          <button type="button" id="rank-coins" class="quiet" aria-pressed="false">Nhiều xu nhất</button>
+        </div>
+        <p id="rank-rule"></p>
+        <ol id="rank-list" aria-live="polite"></ol>
+      </section>
+      <div class="journey-stack" data-panel="mode"><button id="offline" class="plaque">Offline · Một người</button>
+        <button id="online" class="menu-link">Online · Hai người</button></div>
+      <div id="google-area" class="journey-stack" hidden><div id="google-button"></div><button id="retry-google" class="menu-link" hidden>Thử lại</button></div>
+      <form class="journey-stack" data-panel="online" id="room-form" hidden>
+        <button type="button" id="create-room" class="plaque">Tạo phòng</button>
+        <label for="join-code">Mã phòng của bạn chơi</label>
+        <input id="join-code" maxlength="6" minlength="6" pattern="[a-zA-Z2-9]{6}" required autocomplete="off" spellcheck="false" />
+        <button class="quiet" type="submit">Vào phòng</button>
+      </form>
+      <div class="journey-stack" data-panel="waiting" hidden><output id="room-code"></output><p>Gửi mã này cho bạn cùng chơi.</p></div>
+      <div data-panel="slots" hidden><div id="slot-list"></div></div>
+      <div class="journey-stack" data-panel="confirm" hidden><button class="plaque" id="slot-save">Lưu vào ô này</button><button class="menu-link" id="slot-load">Tiếp tục bản lưu</button></div>
+      <div id="profile-actions"><button type="button" class="menu-link" id="journey-back">Quay lại</button>
+        <button type="button" class="menu-link" id="logout" hidden>Đăng xuất</button></div>
+    </dialog>
+  </body>
+</html>
