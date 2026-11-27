@@ -7,7 +7,7 @@
     <meta name="description" content="Cùng Gạo băng qua bờ ruộng và ao sen để tới quán phở." />
     <meta name="theme-color" content="#192c29" />
     <title>Gạo Du Ký · Đường đến quán phở</title>
-    <script type="module" crossorigin src="./assets/index-BKUnIA-m.js"></script>
+    <script type="module" crossorigin src="./assets/index-DgE-V7Bq.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-JGwb7CL0.css">
   </head>
   <body data-screen="home">
@@ -19,7 +19,9 @@
           <p class="subtitle">Đường đến quán phở</p>
           <nav aria-label="Bắt đầu">
             <button class="plaque" id="play" type="button">Chơi ngay</button>
+            <button class="menu-link" id="demo-boss" type="button" hidden>Thử boss Phở Bò</button>
             <button class="menu-link" id="tutorial" type="button">Hướng dẫn</button>
+            <button class="menu-link" id="demo-story" type="button" hidden>Truyện mở đầu</button>
             <button class="menu-link" id="options" type="button">Cài đặt</button>
             <button class="menu-link" id="home-saves" type="button">Ô lưu của tôi</button>
             <button class="menu-link" id="home-ranks" type="button">Bảng xếp hạng</button>
@@ -29,13 +31,17 @@
       <section id="storybook" hidden aria-label="Truyện mở đầu">
         <div class="story-print" aria-hidden="true"><div class="story-gao"></div><div class="story-nep"></div></div>
         <div class="story-caption"><div aria-live="polite"><strong id="story-speaker"></strong><p id="story-line"></p></div>
-          <div class="story-nav"><button id="story-next" class="quiet"><kbd>F</kbd> <span>Tiếp lời</span></button></div>
+          <div class="story-nav">
+            <button id="demo-story-home" class="quiet" type="button" hidden>Menu chính</button>
+            <button id="story-next" class="quiet"><kbd>F</kbd> <span>Tiếp lời</span></button>
+          </div>
         </div>
       </section>
       <section id="cabinet" hidden aria-label="Màn chơi Gạo Du Ký">
         <header class="masthead">
           <span class="brand">Gạo Du Ký</span>
           <div class="actions">
+            <button class="quiet" id="demo-game-home" type="button" hidden>Menu chính</button>
             <button class="quiet" id="test-stage" type="button" disabled>Thử boss</button>
             <button class="quiet" id="restart" type="button" disabled>Chơi lại</button>
             <button class="quiet" id="pause" type="button" title="Tạm dừng (Esc)" disabled>Tạm dừng</button>
